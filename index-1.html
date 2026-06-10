@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Calculateur de Bénéfices Pro</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;margin:0;padding:20px}
+.container{max-width:900px;margin:auto}
+.card{background:#1e293b;padding:20px;border-radius:16px;margin-bottom:20px;box-shadow:0 0 15px rgba(0,0,0,.3)}
+input,select,button{width:100%;padding:12px;margin:6px 0;border:none;border-radius:10px}
+button{background:#0ea5e9;color:white;font-weight:bold;cursor:pointer}
+.result{margin-top:10px;background:#111827;padding:12px;border-radius:10px}
+.small{font-size:12px;color:#cbd5e1}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>💰 Calculateur de Bénéfices Professionnel</h1>
+
+<div class="card">
+<h2>Calculateur</h2>
+<input type="number" id="achat" placeholder="Prix d'achat unitaire">
+<input type="number" id="vente" placeholder="Prix de vente unitaire">
+<input type="number" id="qte" placeholder="Nombre de produits">
+<button onclick="calculer()">Calculer les bénéfices</button>
+<div class="result" id="res"></div>
+</div>
+
+<div class="card">
+<h2>🌍 Convertisseur de devises</h2>
+<input type="number" id="montant" placeholder="Montant">
+<select id="from">
+<option value="655">FCFA</option>
+<option value="1">EUR</option>
+<option value="1.15">USD</option>
+<option value="0.86">GBP</option>
+</select>
+<select id="to">
+<option value="655">FCFA</option>
+<option value="1">EUR</option>
+<option value="1.15">USD</option>
+<option value="0.86">GBP</option>
+</select>
+<button onclick="convertir()">Convertir</button>
+<div class="result" id="conv"></div>
+</div>
+
+<div class="card">
+<h2>📜 Historique</h2>
+<div id="historique"></div>
+</div>
+
+<div class="card small">
+<h3>Politique de confidentialité</h3>
+<p>Les données restent stockées localement sur votre appareil via LocalStorage.</p>
+<h3>Conditions d'utilisation</h3>
+<p>Les résultats sont fournis à titre indicatif.</p>
+</div>
+</div>
+
+<script>
+function calculer(){
+let a=+achat.value,v=+vente.value,q=+qte.value;
+let cout=a*q;
+let ca=v*q;
+let benef=ca-cout;
+let marge=a?((v-a)/a*100):0;
+
+res.innerHTML=`
+✅ Coût total : ${cout.toFixed(2)}<br>
+✅ Chiffre d'affaires : ${ca.toFixed(2)}<br>
+✅ Bénéfice : ${benef.toFixed(2)}<br>
+✅ Bénéfice/unité : ${(v-a).toFixed(2)}<br>
+✅ Marge : ${marge.toFixed(2)}%
+`;
+
+let h=JSON.parse(localStorage.getItem("hist")||"[]");
+h.unshift("Bénéfice : "+benef.toFixed(2));
+localStorage.setItem("hist",JSON.stringify(h));
+charger();
+}
+
+function convertir(){
+let m=+montant.value;
+let base=m/parseFloat(from.value);
+let r=base*parseFloat(to.value);
+conv.innerHTML="Résultat : "+r.toFixed(2);
+}
+
+function charger(){
+let h=JSON.parse(localStorage.getItem("hist")||"[]");
+historique.innerHTML=h.slice(0,10).map(x=>"<div>"+x+"</div>").join("");
+}
+charger();
+</script>
+</body>
+</html>
